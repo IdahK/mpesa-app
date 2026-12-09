@@ -1,10 +1,10 @@
-import type { CallbackLogRepository } from "../../ports/callback-log.repository.port";
-import type { TransactionRepository } from "../../ports/transaction.repository.port";
-import { MemoryCallbackLogRepository } from "./memory-callback-log.repository";
-import { MemoryTransactionRepository } from "./memory-transaction.repository";
-import { createMemoryStore } from "./memory-store";
-import { PrismaCallbackLogRepository } from "./prisma-callback-log.repository";
-import { PrismaTransactionRepository } from "./prisma-transaction.repository";
+import type {CallbackLogRepository} from "../../ports/callback-log.repository.port";
+import type {TransactionRepository} from "../../ports/transaction.repository.port";
+import {MemoryCallbackLogRepository} from "./memory-callback-log.repository";
+import {MemoryTransactionRepository} from "./memory-transaction.repository";
+import {createMemoryStore} from "./memory-store";
+import {PrismaCallbackLogRepository} from "./prisma-callback-log.repository";
+import {PrismaTransactionRepository} from "./prisma-transaction.repository";
 
 export type DbProvider = "postgres" | "memory";
 
@@ -36,8 +36,7 @@ export function createPersistence(provider: DbProvider): Persistence {
             };
         }
         default: {
-            const _exhaustive: never = provider;
-            throw new Error(`Unsupported DB_PROVIDER: ${String(_exhaustive)}`);
+            throw new Error(`Unsupported DB_PROVIDER: ${String(provider)}`);
         }
     }
 }
