@@ -1,4 +1,4 @@
-# Mpesa backend Integration Backend App
+# Mpesa Integration Backend App
 
 Learning backend for **M-Pesa Daraja** (sandbox): STK Push, OAuth, webhooks, and transaction persistence with **Node.js**, **Express**, **TypeScript**, and **Prisma 8** on PostgreSQL.
 
