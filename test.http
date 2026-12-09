@@ -1,0 +1,53 @@
+### Fill @apiKey from .env (do not commit real secrets).
+@baseUrl = http://localhost:8000
+@apiKey = replace-with-APP_API_KEY
+@checkoutRequestId = paste-from-stk-response
+@ngrokHost = https://replace-with-current-ngrok-host.ngrok-free.app
+
+### Health
+GET {{baseUrl}}/health
+
+### Daraja OAuth check (does not return the token)
+GET {{baseUrl}}/api/payments/auth-test
+X-API-Key: {{apiKey}}
+
+### STK Push
+POST {{baseUrl}}/api/payments/stkpush
+Content-Type: application/json
+X-API-Key: {{apiKey}}
+
+{
+  "phoneNumber": "07XXXXXXXX",
+  "amount": 1,
+  "accountReference": "ORDER001",
+  "transactionDesc": "Test pay"
+}
+
+### Transaction status (DB only — safe to poll)
+GET {{baseUrl}}/api/payments/status/{{checkoutRequestId}}
+X-API-Key: {{apiKey}}
+
+### Transaction status + Daraja reconcile (use sparingly — rate limited by Safaricom)
+GET {{baseUrl}}/api/payments/status/{{checkoutRequestId}}?reconcile=true
+X-API-Key: {{apiKey}}
+
+### Health via Ngrok (public tunnel)
+GET {{ngrokHost}}/health
+
+### Auth without API key (expect 401)
+GET {{baseUrl}}/api/payments/auth-test
+
+### Fake webhook with wrong secret (expect 401)
+POST {{baseUrl}}/api/payments/webhook/wrong-secret
+Content-Type: application/json
+
+{
+  "Body": {
+    "stkCallback": {
+      "MerchantRequestID": "test",
+      "CheckoutRequestID": "test",
+      "ResultCode": 0,
+      "ResultDesc": "fake"
+    }
+  }
+}

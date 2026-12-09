@@ -1,0 +1,43 @@
+// use prisma-8
+
+/// Non-secret M-Pesa business metadata only.
+/// Consumer secrets and passkeys stay in environment variables / a secret manager.
+model MpesaConfig {
+  id              String        @id @onCreate(uuid())
+  name            String
+  environment     String        @default("sandbox") // "sandbox" | "production"
+  shortCode       String
+  transactionType String        @default("CustomerPayBillOnline") // "CustomerPayBillOnline" | "CustomerBuyGoodsOnline"
+  callbackUrl     String
+  isActive        Boolean       @default(false)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @onCreate(now()) @onUpdate(now())
+  transactions    Transaction[]
+}
+
+model Transaction {
+  id                 String       @id @onCreate(uuid())
+  configId           String?
+  config             MpesaConfig? @relation(fields: [configId], references: [id])
+  phoneNumber        String
+  amount             Int
+  accountReference   String
+  merchantRequestId  String       @unique
+  checkoutRequestId  String       @unique
+  status             String       @default("PENDING") // "PENDING" | "COMPLETED" | "FAILED"
+  mpesaReceiptNumber String?      @unique
+  resultCode         Int?
+  resultDesc         String?
+  transactionDate    String?
+  rawCallback        String?
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @onCreate(now()) @onUpdate(now())
+}
+
+model CallbackLog {
+  id                String   @id @onCreate(uuid())
+  checkoutRequestId String?
+  payload           String
+  processed         Boolean  @default(false)
+  createdAt         DateTime @default(now())
+}

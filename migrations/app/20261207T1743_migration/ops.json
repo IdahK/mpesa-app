@@ -1,0 +1,329 @@
+[
+  {
+    "id": "dropColumn.MpesaConfig.consumerKey",
+    "label": "Drop column \"consumerKey\" from \"MpesaConfig\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "consumerKey",
+        "table": "MpesaConfig"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"consumerKey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "MpesaConfig",
+          "consumerKey"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"consumerKey\" on \"MpesaConfig\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"consumerKey\"",
+        "sql": "ALTER TABLE \"public\".\"MpesaConfig\" DROP COLUMN \"consumerKey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"consumerKey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "MpesaConfig",
+          "consumerKey"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"consumerKey\" on \"MpesaConfig\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.MpesaConfig.consumerSecret",
+    "label": "Drop column \"consumerSecret\" from \"MpesaConfig\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "consumerSecret",
+        "table": "MpesaConfig"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"consumerSecret\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "MpesaConfig",
+          "consumerSecret"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"consumerSecret\" on \"MpesaConfig\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"consumerSecret\"",
+        "sql": "ALTER TABLE \"public\".\"MpesaConfig\" DROP COLUMN \"consumerSecret\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"consumerSecret\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "MpesaConfig",
+          "consumerSecret"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"consumerSecret\" on \"MpesaConfig\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.MpesaConfig.passkey",
+    "label": "Drop column \"passkey\" from \"MpesaConfig\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "passkey",
+        "table": "MpesaConfig"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"passkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "MpesaConfig",
+          "passkey"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"passkey\" on \"MpesaConfig\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"passkey\"",
+        "sql": "ALTER TABLE \"public\".\"MpesaConfig\" DROP COLUMN \"passkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"passkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "MpesaConfig",
+          "passkey"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"passkey\" on \"MpesaConfig\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "alterType.Transaction.amount",
+    "label": "Alter type of \"Transaction\".\"amount\" to int4",
+    "operationClass": "data",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "amount",
+        "table": "Transaction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"amount\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Transaction",
+          "amount"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"amount\" on \"Transaction\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"amount\" to int4",
+        "sql": "ALTER TABLE \"public\".\"Transaction\" ALTER COLUMN \"amount\" TYPE int4 USING ROUND(\"amount\")::integer",
+        "meta": {
+          "convertedColumn": {
+            "table": "Transaction",
+            "column": "amount",
+            "by": "conversion"
+          }
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"amount\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Transaction",
+          "amount",
+          "integer"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "rowLevelSecurity.public.CallbackLog.disable",
+    "label": "Disable row-level security on \"CallbackLog\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "rowLevelSecurity",
+        "name": "CallbackLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "check RLS is currently enabled on \"CallbackLog\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"c\".\"relrowsecurity\")) AS \"result\"",
+        "params": [
+          "public",
+          "CallbackLog"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "disable row-level security on \"CallbackLog\"",
+        "sql": "ALTER TABLE \"public\".\"CallbackLog\" DISABLE ROW LEVEL SECURITY",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify row-level security is disabled on \"CallbackLog\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND NOT (\"c\".\"relrowsecurity\"))) AS \"result\"",
+        "params": [
+          "public",
+          "CallbackLog"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rowLevelSecurity.public.MpesaConfig.disable",
+    "label": "Disable row-level security on \"MpesaConfig\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "rowLevelSecurity",
+        "name": "MpesaConfig"
+      }
+    },
+    "precheck": [
+      {
+        "description": "check RLS is currently enabled on \"MpesaConfig\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"c\".\"relrowsecurity\")) AS \"result\"",
+        "params": [
+          "public",
+          "MpesaConfig"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "disable row-level security on \"MpesaConfig\"",
+        "sql": "ALTER TABLE \"public\".\"MpesaConfig\" DISABLE ROW LEVEL SECURITY",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify row-level security is disabled on \"MpesaConfig\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND NOT (\"c\".\"relrowsecurity\"))) AS \"result\"",
+        "params": [
+          "public",
+          "MpesaConfig"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rowLevelSecurity.public.Transaction.disable",
+    "label": "Disable row-level security on \"Transaction\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "rowLevelSecurity",
+        "name": "Transaction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "check RLS is currently enabled on \"Transaction\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"c\".\"relrowsecurity\")) AS \"result\"",
+        "params": [
+          "public",
+          "Transaction"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "disable row-level security on \"Transaction\"",
+        "sql": "ALTER TABLE \"public\".\"Transaction\" DISABLE ROW LEVEL SECURITY",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify row-level security is disabled on \"Transaction\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND NOT (\"c\".\"relrowsecurity\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Transaction"
+        ]
+      }
+    ]
+  }
+]
